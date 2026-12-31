@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+@theme {
+  /* Extracted directly from public/logo.png */
+  --color-canvas: #EFEDEB;
+  --color-canvas-light: #F6F3F1;
+  --color-canvas-deep: #E8E6E4;
+  --color-pearl: #F8F6F4;
+  --color-silver: #C0BFC0;
+  --color-charcoal: #323133;
+  --color-charcoal-soft: #3C3D43;
+  --color-charcoal-muted: #575558;
+  --color-gold: #CDA375;
+  --color-gold-soft: #DCC9B3;
+  --color-gold-deep: #7D5E36;
+  --color-bronze: #887769;
+  --font-serif-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans-body: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #EFEDEB;
+    color: #323133;
+    font-family: var(--font-sans-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 50% 0%, #F7F4F2 0%, #EFEDEB 48%, #E9E7E5 100%);
+    color: #323133;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif-display);
+}
+
+.champagne-glow-backdrop {
+  background: radial-gradient(
+    circle at center,
+    rgba(205, 163, 117, 0.28) 0%,
+    rgba(220, 201, 179, 0.14) 40%,
+    rgba(239, 237, 235, 0) 72%
+  );
+}
+
+.logo-frame-surface {
+  background: linear-gradient(180deg, #F7F3F2 0%, #F1F0EE 52%, #E8E8E8 100%);
+  box-shadow:
+    0 22px 60px -24px rgba(50, 49, 51, 0.22),
+    0 0 48px -4px rgba(205, 163, 117, 0.28);
+}
+
+.champagne-card-shadow {
+  box-shadow:
+    0 24px 60px -24px rgba(50, 49, 51, 0.18),
+    0 0 46px -8px rgba(205, 163, 117, 0.28);
+}
+
+.charcoal-card-shadow {
+  box-shadow:
+    0 24px 60px -22px rgba(50, 49, 51, 0.34),
+    0 0 44px -10px rgba(205, 163, 117, 0.24);
+}
+
+@keyframes gentleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-reveal {
+  animation: gentleReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes balloonFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes balloonRiseBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12vh, 0) scale(0.84) rotate(var(--balloon-tilt, 0deg));
+  }
+  12% {
+    opacity: 0.96;
+  }
+  85% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--balloon-drift, 0px), -115vh, 0) scale(1.04)
+      rotate(calc(var(--balloon-tilt, 0deg) * -1.4));
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-drift, 20px), 106vh, 0)
+      rotate(var(--confetti-spin, 540deg));
+  }
+}
+
+@keyframes fireworkRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes fireworkSpark {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--spark-angle, 0deg)) translateY(0) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--spark-angle, 0deg))
+      translateY(var(--spark-dist, -78px)) scale(0.2);
+  }
+}
+
+@keyframes wingFlutter {
+  0%,
+  100% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(0.42) rotate(-8deg);
+  }
+}
+
+@keyframes dustTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes fairyRoamA {
+  0% {
+    transform: translate3d(-12vw, 18vh, 0) rotate(6deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  25% {
+    transform: translate3d(24vw, 10vh, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(58vw, 28vh, 0) rotate(5deg);
+  }
+  75% {
+    transform: translate3d(84vw, 16vh, 0) rotate(-3deg);
+  }
+  92% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(112vw, 24vh, 0) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fairyRoamB {
+  0% {
+    transform: translate3d(112vw, 38vh, 0) scaleX(-1) rotate(5deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  28% {
+    transform: translate3d(72vw, 52vh, 0) scaleX(-1) rotate(-5deg);
+  }
+  55% {
+    transform: translate3d(38vw, 34vh, 0) scaleX(-1) rotate(4deg);
+  }
+  80% {
+    transform: translate3d(12vw, 54vh, 0) scaleX(-1) rotate(-4deg);
+  }
+  92% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(-14vw, 44vh, 0) scaleX(-1) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fairyRoamC {
+  0% {
+    transform: translate3d(-10vw, 68vh, 0) rotate(-5deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  30% {
+    transform: translate3d(22vw, 56vh, 0) rotate(6deg);
+  }
+  55% {
+    transform: translate3d(54vw, 72vh, 0) rotate(-4deg);
+  }
+  78% {
+    transform: translate3d(82vw, 48vh, 0) rotate(5deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(112vw, 58vh, 0) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fairyRoamD {
+  0% {
+    transform: translate3d(110vw, 74vh, 0) scaleX(-1) rotate(-4deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  32% {
+    transform: translate3d(76vw, 62vh, 0) scaleX(-1) rotate(6deg);
+  }
+  58% {
+    transform: translate3d(42vw, 80vh, 0) scaleX(-1) rotate(-4deg);
+  }
+  82% {
+    transform: translate3d(14vw, 66vh, 0) scaleX(-1) rotate(4deg);
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-14vw, 78vh, 0) scaleX(-1) rotate(-5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fairyRoamE {
+  0% {
+    transform: translate3d(8vw, -12vh, 0) rotate(12deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  35% {
+    transform: translate3d(34vw, 24vh, 0) rotate(-6deg);
+  }
+  65% {
+    transform: translate3d(68vw, 12vh, 0) rotate(8deg);
+  }
+  90% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(106vw, 42vh, 0) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+.animate-balloon-float {
+  animation: balloonFloat var(--float-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.animate-balloon-burst {
+  animation: balloonRiseBurst var(--burst-duration, 5.2s)
+    cubic-bezier(0.22, 0.61, 0.36, 1) var(--burst-delay, 0s) both;
+}
+
+.animate-confetti-fall {
+  animation: confettiFall var(--confetti-duration, 4.4s)
+    cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--confetti-delay, 0s) both;
+}
+
+.animate-firework-ring {
+  animation: fireworkRing var(--fw-duration, 1.8s)
+    cubic-bezier(0.16, 1, 0.3, 1) var(--fw-delay, 0s) both;
+}
+
+.animate-firework-spark {
+  animation: fireworkSpark var(--fw-duration, 1.8s)
+    cubic-bezier(0.16, 1, 0.3, 1) var(--fw-delay, 0s) both;
+}
+
+.animate-wing-flutter {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: wingFlutter 0.24s ease-in-out infinite;
+}
+
+.animate-wing-flutter-back {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: wingFlutter 0.24s ease-in-out 0.06s infinite;
+}
+
+.animate-dust-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dustTwinkle var(--dust-duration, 1.4s) ease-in-out
+    var(--dust-delay, 0s) infinite;
+}
+
+.animate-fairy-roam-a {
+  animation: fairyRoamA 22s ease-in-out -5s infinite both;
+}
+
+.animate-fairy-roam-b {
+  animation: fairyRoamB 26s ease-in-out -9s infinite both;
+}
+
+.animate-fairy-roam-c {
+  animation: fairyRoamC 24s ease-in-out -13s infinite both;
+}
+
+.animate-fairy-roam-d {
+  animation: fairyRoamD 28s ease-in-out -4s infinite both;
+}
+
+.animate-fairy-roam-e {
+  animation: fairyRoamE 20s ease-in-out -11s infinite both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-reveal,
+  .animate-balloon-float,
+  .animate-balloon-burst,
+  .animate-confetti-fall,
+  .animate-firework-ring,
+  .animate-firework-spark,
+  .animate-wing-flutter,
+  .animate-wing-flutter-back,
+  .animate-dust-twinkle,
+  .animate-fairy-roam-a,
+  .animate-fairy-roam-b,
+  .animate-fairy-roam-c,
+  .animate-fairy-roam-d,
+  .animate-fairy-roam-e {
+    animation: none;
+  }
+  .animate-balloon-burst,
+  .animate-confetti-fall,
+  .animate-firework-ring,
+  .animate-firework-spark,
+  .animate-fairy-roam-a,
+  .animate-fairy-roam-b,
+  .animate-fairy-roam-c,
+  .animate-fairy-roam-d,
+  .animate-fairy-roam-e {
+    display: none;
+  }
+}
